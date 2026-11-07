@@ -1,0 +1,28 @@
+{
+  "name": "tapreview",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "run-p dev:api dev:web",
+    "dev:api": "npm run dev -w @tapreview/api",
+    "dev:web": "npm run dev -w @tapreview/web",
+    "dev:supabase": "run-p dev:api:supabase dev:web",
+    "dev:api:supabase": "npm run dev:supabase -w @tapreview/api",
+    "build": "npm run build -w @tapreview/shared && npm run build -w @tapreview/api && npm run build -w @tapreview/web",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "npm-run-all2": "^9.0.4",
+    "typescript": "^7.0.2"
+  }
+}

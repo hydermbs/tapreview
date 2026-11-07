@@ -1,0 +1,34 @@
+# Render Blueprint for the API (apps/api). Render → New → Blueprint → pick this repo.
+# Secrets marked `sync: false` are entered once in the Render dashboard; they are never stored in git.
+services:
+  - type: web
+    name: tapreview-api
+    runtime: node
+    region: singapore # next to the Supabase project (ap-southeast-1)
+    plan: starter # always on: a free instance sleeps and a customer's first tap would wait ~30 s
+    buildCommand: npm ci && npm run build -w @tapreview/shared && npm run build -w @tapreview/api
+    startCommand: npm run start -w @tapreview/api
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_SOURCE
+        value: supabase
+      - key: LOG_LEVEL
+        value: info
+      # Browser → Vercel → Render: two proxies in front of the app, so the client IP is two hops back.
+      - key: TRUST_PROXY
+        value: "2"
+      # The web app's public address (what stand QR codes and NFC tags open), e.g. https://tapreview.pk
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      # Created once by Render; keep it stable (it salts the daily visitor hash).
+      - key: EVENT_HASH_SECRET
+        generateValue: true

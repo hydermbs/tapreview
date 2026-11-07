@@ -1,0 +1,119 @@
+{
+  "agents": [
+    {
+      "id": "9b0f1c3e-6a1d-4d8e-8c47-1a2b3c4d5e01",
+      "email": "agent@tapreview.test",
+      "name": "Central Supervisor",
+      "role": "admin",
+      "passwordHash": "scrypt$886c9e5d6517a39c2891dace8761303e$9596985dea2ffe5fd3bdac49447989c3086b32edc719081036f6675396bc1ca7"
+    }
+  ],
+  "merchants": [
+    {
+      "id": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c01",
+      "name": "Al-Madina Sweets & Bakers",
+      "category": "sweets",
+      "branchNote": "Main Bazaar, Dhoraji",
+      "ownerDisplayName": "Rahim M.",
+      "whatsappE164": "923000000001",
+      "googlePlaceId": "ChIJ_DEMO_PLACE_ID_ALMADINA",
+      "status": "active"
+    },
+    {
+      "id": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c02",
+      "name": "The Artisan Roast & Cafe",
+      "category": "cafe",
+      "ownerDisplayName": "Sana K.",
+      "whatsappE164": "923000000002",
+      "googleReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJ_DEMO_PLACE_ID_ARTISAN",
+      "status": "active"
+    },
+    {
+      "id": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c03",
+      "name": "Royal Men's Salon",
+      "category": "salon",
+      "ownerDisplayName": "Imran A.",
+      "whatsappE164": "923000000003",
+      "googlePlaceId": "ChIJ_DEMO_PLACE_ID_ROYAL",
+      "status": "paused",
+      "pausedAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "stands": [
+    {
+      "id": "DHRJ-STAND-012",
+      "status": "deployed",
+      "locationNote": "Register 01 • Counter",
+      "merchantId": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c01",
+      "nfcEncoded": true,
+      "assignedAt": "2026-10-20T09:00:00Z",
+      "deployedAt": "2026-10-22T09:00:00Z"
+    },
+    {
+      "id": "DHRJ-STAND-004",
+      "status": "deployed",
+      "locationNote": "Front Counter",
+      "merchantId": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c02",
+      "nfcEncoded": true,
+      "assignedAt": "2026-10-20T09:00:00Z",
+      "deployedAt": "2026-10-22T09:00:00Z"
+    },
+    {
+      "id": "DHRJ-STAND-011",
+      "status": "assigned",
+      "merchantId": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c03",
+      "nfcEncoded": true,
+      "assignedAt": "2026-11-01T09:00:00Z"
+    },
+    {
+      "id": "DHRJ-STAND-013",
+      "status": "in_vault"
+    },
+    {
+      "id": "DHRJ-STAND-014",
+      "status": "in_vault"
+    },
+    {
+      "id": "DHRJ-STAND-015",
+      "status": "in_vault"
+    },
+    {
+      "id": "DHRJ-STAND-016",
+      "status": "in_vault"
+    },
+    {
+      "id": "DHRJ-STAND-017",
+      "status": "in_vault"
+    },
+    {
+      "id": "DHRJ-STAND-018",
+      "status": "in_vault"
+    },
+    {
+      "id": "DHRJ-STAND-019",
+      "status": "in_vault"
+    },
+    {
+      "id": "DHRJ-STAND-020",
+      "status": "in_vault"
+    }
+  ],
+  "setupInvoices": [
+    {
+      "merchantId": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c01",
+      "status": "paid",
+      "method": "cash",
+      "paidAt": "2026-10-20T09:00:00Z"
+    },
+    {
+      "merchantId": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c02",
+      "status": "paid",
+      "method": "easypaisa",
+      "paidAt": "2026-10-20T09:00:00Z"
+    },
+    {
+      "merchantId": "6f1c2b8e-0a4d-4c55-9a51-2f5e8d1b7c03",
+      "status": "due"
+    }
+  ]
+}

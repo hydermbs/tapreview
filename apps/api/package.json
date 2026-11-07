@@ -1,0 +1,43 @@
+{
+  "name": "@tapreview/api",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "TapReview JSON API (Express + Supabase). Deployed on Render.",
+  "scripts": {
+    "dev": "DATA_SOURCE=memory PORT=4100 PUBLIC_BASE_URL=http://localhost:5180 tsx watch --conditions=source src/server.ts",
+    "dev:supabase": "PORT=4100 tsx watch --conditions=source --env-file=.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "db:migrate": "tsx --conditions=source --env-file=.env scripts/migrate.ts",
+    "db:verify": "tsx --conditions=source --env-file=.env scripts/verify-db.ts",
+    "agent:add": "tsx --conditions=source --env-file=.env scripts/add-agent.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "@tapreview/shared": "*",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "helmet": "^8.3.0",
+    "pdfkit": "^0.20.2",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "postgres": "^4.1.0",
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/pdfkit": "^0.17.7",
+    "@types/qrcode": "^1.5.6",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.1",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.0"
+  }
+}
